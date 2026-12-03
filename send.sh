@@ -1,7 +1,7 @@
 #!/bin/zsh
 
 export GMAIL_USERNAME="mpredli@gmail.com"
-export GMAIL_APP_PASSWORD="ambm tskp krbi pmwc"
+export GMAIL_APP_PASSWORD="<GMAIL_APP_PASSWORD>"
 
 curl -X POST http://localhost:8080/api/emails/send \
   -H "Content-Type: application/json" \
