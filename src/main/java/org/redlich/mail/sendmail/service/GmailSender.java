@@ -16,6 +16,7 @@ public class GmailSender {
 
     private static final String SMTP_HOST = "smtp.gmail.com";
     private static final String SMTP_PORT = "587";
+    private static final String SMTP_TIMEOUT = "10000";
 
     private final String username;
     private final String appPassword;
@@ -30,15 +31,9 @@ public class GmailSender {
             throw new IllegalStateException("GMAIL_USERNAME and GMAIL_APP_PASSWORD environment variables must be set.");
             }
 
-        Properties props = new Properties();
-        props.put("mail.smtp.auth", "true");
-        props.put("mail.smtp.starttls.enable", "true");
-        props.put("mail.smtp.starttls.required", "true");
-        props.put("mail.smtp.host", SMTP_HOST);
-        props.put("mail.smtp.port", SMTP_PORT);
-        props.put("mail.smtp.ssl.trust", SMTP_HOST);
+        final Properties properties = getProperties();
 
-        Session session = Session.getInstance(props, new Authenticator() {
+        Session session = Session.getInstance(properties, new Authenticator() {
             @Override
             protected PasswordAuthentication getPasswordAuthentication() {
                 return new PasswordAuthentication(username, appPassword);
@@ -59,4 +54,18 @@ public class GmailSender {
 
         Transport.send(message);
         }
+
+        private static Properties getProperties() {
+            Properties properties = new Properties();
+            properties.put("mail.smtp.auth", "true");
+            properties.put("mail.smtp.starttls.enable", "true");
+            properties.put("mail.smtp.starttls.required", "true");
+            properties.put("mail.smtp.host", SMTP_HOST);
+            properties.put("mail.smtp.port", SMTP_PORT);
+            properties.put("mail.smtp.ssl.trust", SMTP_HOST);
+            properties.put("mail.smtp.connectiontimeout", SMTP_TIMEOUT);
+            properties.put("mail.smtp.timeout", SMTP_TIMEOUT);
+            properties.put("mail.smtp.writetimeout", SMTP_TIMEOUT);
+            return properties;
+            }
     }
