@@ -1,4 +1,4 @@
-package org.redlich.mail.sendmail;
+package org.redlich.mail.config;
 
 import jakarta.ws.rs.ApplicationPath;
 import jakarta.ws.rs.core.Application;

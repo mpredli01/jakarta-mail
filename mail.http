@@ -1,0 +1,29 @@
+### Send an email
+# curl -i -X POST http://localhost:8080/mail/api/gmail/messages/ -H "Content-Type: application/json" -d '{"to":["mpredli@gmail.com"],"subject":"Hello","body":"Sent via JNDI MailSession","html":false}'
+POST http://localhost:8080/mail/api/gmail/messages/
+Content-Type: application/json
+
+{
+  "to": [
+    "mpredli@gmail.com"
+  ],
+  "subject": "Hello There!",
+  "body": "Greetings from the Jakarta Mail application using the JNDI MailSession",
+  "html": false
+}
+
+### List/search recent INBOX messages
+# curl -s "http://localhost:8080/mail/api/gmail/messages?limit=10&q=invoice"
+GET http://localhost:8080/mail/api/gmail/messages?limit=10&q=IntelliJ
+
+### Fetch single message by IMAP UID
+# curl -s http://localhost:8080/mail/api/gmail/messages/507014
+GET http://localhost:8080/mail/api/gmail/messages/507014
+
+### Mark a specific email as read
+# curl -i -X PATCH http://localhost:8080/mail/api/gmail/messages/507014/read?read=true
+PATCH http://localhost:8080/mail/api/gmail/messages/507054/read?read=true
+
+### Mark a specific email as deleted
+# curl -i -X DELETE http://localhost:8080/mail/api/gmail/messages/1042
+DELETE http://localhost:8080/mail/api/gmail/messages/507054
