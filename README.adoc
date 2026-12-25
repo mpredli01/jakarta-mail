@@ -1,24 +1,47 @@
 # How to Send Email with Jakarta Mail: A Step-by-Step Guide
 
-This is a demo application complements the Jakarta EE user guide, How to Send Email with Jakarta Mail: A Step-by-Step Guide.
+This is a demo application that complements the Jakarta EE user guide, **How to Send Email with Jakarta Mail: A Step-by-Step Guide**.
 
-This particular application demonstrates some of the more advanced features of the [Jakarta Mail](https://jakarta.ee/specifications/mail/) specification.
+We demonstrate some of the more advanced features of the https://jakarta.ee/specifications/mail/[Jakarta Mail] specification, namely use of the https://jakarta.ee/specifications/mail/2.1/apidocs/jakarta.mail/jakarta/mail/MailSessionDefinition.html[`@MailSessionDefinition`] annotation and JNDI.
 
-You can run the application by executing the following command from the directory where this file resides.
-Please ensure you have installed a [Java SE implementation](https://adoptium.net) appropriate for your
-Jakarta EE version and runtime choice (this sample assumes Java SE 17). Note,
-the [Maven Wrapper](https://maven.apache.org/wrapper/) is already included in the project, so a Maven install
-is not actually needed. You may first need to execute `chmod +x mvnw`.
+This application has been built and executed the with both GlassFish 9.0.0-M4 Embedded and Payara 7.2026.12 using these commands in the terminal window:
 
 ```
-./mvnw clean package cargo:run
+$ mvn clean package && java -jar <your-path-to-glassFish-embedded>/glassfish-embedded-all-9.0.0-M4.jar target/mail.war
 ```
 
-Once the runtime starts, you can access the project at [http://localhost:8080/mail](http://localhost:8080/mail).
+```
+$ mvn clean package && java -jar <your-path-to-payara-micro>/payara-micro-7.2026.12.jar target/mail.war
 
 ```
-mvn clean package && java -jar /usr/local/bin/glassfish-embedded/glassfish-embedded-all-9.0.0-M4.jar target/mail.war
+
+We provide convenient shell scripts to execute the commands above commands.
+
 ```
+$ glassfish-build-and-exec.sh
+```
+
+```
+$ payara-build-and-exec.sh
+```
+
+Once deployed, the URL for your browser will depend on which application server you are running.
+
+For GlassFish:
+
+```
+http://localhost:8081[http://localhost:8081]
+```
+
+For Payara:
+
+```
+http://localhost:8080/mail
+```
+
+Please note that a `glassfish.properties` file is also provide that defines port 8081 for the application.
+
+The built-in website will then be displayed. It contains a link to the enpoint `api/gmail/messages` that will list your emails in descending chronological order.
 
 ```
 #!/bin/zsh
