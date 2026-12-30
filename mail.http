@@ -1,4 +1,18 @@
-### Send an email
+### Using GlassFish 9.0.0-M5: Exercise the mail application by sending an email to mike@redlich.net.
+# curl -i -X POST http://localhost:8081/api/gmail/messages/ -H "Content-Type: application/json" -d '{"to":["mpredli@gmail.com"],"subject":"Hello","body":"Sent via JNDI MailSession","html":false}'
+POST http://localhost:8081/api/gmail/messages/
+Content-Type: application/json
+
+{
+  "to": [
+    "mpredli@gmail.com"
+  ],
+  "subject": "Hello There!",
+  "body": "Greetings from the Jakarta Mail application using the JNDI MailSession",
+  "html": false
+}
+
+### Using Azul Payara 7.2026.12: Exercise the mail application by sending an email to mike@redlich.net.
 # curl -i -X POST http://localhost:8080/mail/api/gmail/messages/ -H "Content-Type: application/json" -d '{"to":["mpredli@gmail.com"],"subject":"Hello","body":"Sent via JNDI MailSession","html":false}'
 POST http://localhost:8080/mail/api/gmail/messages/
 Content-Type: application/json
@@ -12,18 +26,22 @@ Content-Type: application/json
   "html": false
 }
 
-### List/search recent INBOX messages
+### Using GlassFish 9.0.0-M5: List/search recent INBOX messages
+# curl -s "http://localhost:8081/api/gmail/messages?limit=10&q=invoice"
+GET http://localhost:8081/api/gmail/messages?limit=10&q=IntelliJ
+
+### Using Azul Payara 7.2026.12: List/search recent INBOX messages.
 # curl -s "http://localhost:8080/mail/api/gmail/messages?limit=10&q=invoice"
 GET http://localhost:8080/mail/api/gmail/messages?limit=10&q=IntelliJ
 
-### Fetch single message by IMAP UID
-# curl -s http://localhost:8080/mail/api/gmail/messages/507014
-GET http://localhost:8080/mail/api/gmail/messages/507014
+### Using Azul Payara 7.2026.12: Fetch single message by IMAP UID.
+# curl -s http://localhost:8080/mail/api/gmail/messages/507621
+GET http://localhost:8080/mail/api/gmail/messages/507621
 
-### Mark a specific email as read
-# curl -i -X PATCH http://localhost:8080/mail/api/gmail/messages/507014/read?read=true
-PATCH http://localhost:8080/mail/api/gmail/messages/507054/read?read=true
+### Using Azul Payara 7.2026.12: Mark a specific email as read.
+# curl -i -X PATCH http://localhost:8080/mail/api/gmail/messages/507621/read?read=true
+PATCH http://localhost:8080/mail/api/gmail/messages/507621/read?read=true
 
-### Mark a specific email as deleted
-# curl -i -X DELETE http://localhost:8080/mail/api/gmail/messages/1042
-DELETE http://localhost:8080/mail/api/gmail/messages/507054
+### Using Azul Payara 7.2026.12: Delete a specific email.
+# curl -i -X DELETE http://localhost:8080/mail/api/gmail/messages/507621
+DELETE http://localhost:8080/mail/api/gmail/messages/507621
