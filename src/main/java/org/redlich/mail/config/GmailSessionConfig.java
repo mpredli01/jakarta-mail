@@ -27,5 +27,5 @@ import jakarta.mail.MailSessionDefinition;
         )
 @ApplicationScoped
 public class GmailSessionConfig {
-    // Marker bean ensuring @MailSessionDefinition is processed by the container.
+    // This marker bean ensures that @MailSessionDefinition is processed by the container.
     }
